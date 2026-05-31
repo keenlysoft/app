@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-06-01
+
 ### Added
 
 - Basic CI for Composer validation, dependency auditing, PHP linting, and installer smoke testing
@@ -25,5 +27,6 @@ All notable changes to this project will be documented in this file.
 
 - Last historical release before the maintenance refresh
 
-[Unreleased]: https://github.com/keenlysoft/app/compare/1.5.4...master
+[Unreleased]: https://github.com/keenlysoft/app/compare/1.6.0...master
+[1.6.0]: https://github.com/keenlysoft/app/compare/1.5.4...1.6.0
 [1.5.4]: https://github.com/keenlysoft/app/releases/tag/1.5.4
