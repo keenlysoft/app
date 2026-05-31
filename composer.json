@@ -1,9 +1,13 @@
 {
 	"name" : "keenlysoft/app",
+	"description" : "Application skeleton for the Keenly lightweight PHP framework",
 	"keywords" : [
-		"keenly"
+		"keenly",
+		"php",
+		"framework",
+		"skeleton",
+		"starter"
 	],
-	"description" : "the new is keenly application",
 	"type" : "project",
 	"license" : "Apache-2.0",
 	"authors" : [{
@@ -12,18 +16,15 @@
 		}
 	],
 	"require" : {
-		"php" : ">=7.0.0",
-		"keenlysoft/keenly" : "^2.1",
-		"keenlysoft/database" : "^1.2"
-	},
-	"require-dev" : {
-		"composer/composer" : "^1.6"
+		"php" : ">=7.1 <8.0",
+		"keenlysoft/database" : "^1.27",
+		"keenlysoft/keenly" : "^2.4"
 	},
 	"autoload" : {
 		"psr-4" : {
-			"admin\\" : "admin",
-			"models\\" : "models",
-			"index\\" : "index"
+			"admin\\" : "admin/",
+			"index\\" : "index/",
+			"models\\" : "models/"
 		}
 	},
 	"prefer-stable" : true,
@@ -31,12 +32,12 @@
 		"sort-packages" : true
 	},
 	"scripts" : {
-		"post-create-project-cmd" : "models\\keenly::run"
+		"post-create-project-cmd" : "models\\keenly::run",
+		"test" : "php tests/installer-smoke.php"
 	},
-	"repositories": {
-        "packagist": {
-            "type": "composer",
-            "url": "https://packagist.laravel-china.org"
-        }
-    }
+	"homepage" : "https://github.com/keenlysoft/app",
+	"support" : {
+		"issues" : "https://github.com/keenlysoft/app/issues",
+		"source" : "https://github.com/keenlysoft/app"
+	}
 }

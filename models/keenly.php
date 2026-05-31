@@ -8,7 +8,7 @@ namespace models;
  * @time 2018年1月27日
  * For the full copyright and license information, please view the LICENSE
  */
-define('DIR', DIRECTORY_SEPARATOR);
+defined('DIR') || define('DIR', DIRECTORY_SEPARATOR);
 
 class keenly{
     
@@ -18,32 +18,30 @@ class keenly{
    
    private static $current_dir = __DIR__ . DIR; //当前目录
    
-   
-   private static function file_build_path(...$segments) {
-        return  join(DIR, $segments);
-   }
-   
-   
-   public static function run(){
-       file_put_contents(self::$rootdir . 'keenly.install', 'installed at ' . date('Y-m-d H:i:s'));
-       file_put_contents(self::$rootdir . 'keenly', "<?php require './vendor/keenlysoft/keenly/bin/keenly';");
-       self::CreateWeb();
-       self::CreartConfig();
-       self::unsetFile('keenly.php');
+	   public static function run(){
+	       self::writeFile(self::$rootdir . 'keenly.install', 'installed at ' . date('Y-m-d H:i:s'));
+	       self::writeFile(self::$rootdir . 'keenly', "<?php require __DIR__ . '/vendor/keenlysoft/keenly/bin/keenly';");
+	       @chmod(self::$rootdir . 'keenly', 0755);
+	       self::CreateWeb();
+	       self::CreateConfig();
+	       self::unsetFile('keenly.php');
    }
    
    
    
    private static function unsetFile($file){
-       unlink(self::$current_dir.$file);
+	       $path = self::$current_dir.$file;
+	       if (is_file($path) && !unlink($path)) {
+	           throw new \RuntimeException('Unable to remove installer file: '.$path);
+	       }
    }
    
    
-   private static function CreartConfig(){
-       copy(__DIR__ . '/../vendor/keenlysoft/keenly/config/config.tpl', self::$rootdir.'config/'.'config.php');
-       copy(__DIR__ . '/../vendor/keenlysoft/keenly/config/database.tpl', self::$rootdir.'config/'.'database.php');
-       copy(__DIR__ . '/../vendor/keenlysoft/keenly/config/routes.tpl', self::$rootdir.'config/'.'routes.php');
-       copy(__DIR__ . '/../vendor/keenlysoft/keenly/config/session.tpl', self::$rootdir.'config/'.'session.php');
+	   private static function CreateConfig(){
+	       self::copyFile(__DIR__ . '/../vendor/keenlysoft/keenly/config/config.tpl', self::$rootdir.'config/'.'config.php');
+	       self::copyFile(__DIR__ . '/../vendor/keenlysoft/keenly/config/database.tpl', self::$rootdir.'config/'.'database.php');
+	       self::copyFile(__DIR__ . '/../vendor/keenlysoft/keenly/config/routes.tpl', self::$rootdir.'config/'.'routes.php');
+	       self::copyFile(__DIR__ . '/../vendor/keenlysoft/keenly/config/session.tpl', self::$rootdir.'config/'.'session.php');
    }
    
    
@@ -51,9 +49,9 @@ class keenly{
    private static function CreateWeb(){
        $web = self::$rootdir.'web';
        $conf = self::$rootdir.'config';
-       @mkdir($web,0755);
-       @mkdir($conf,0755);
-       $data = <<<'index'
+	       self::createDirectory($web);
+	       self::createDirectory($conf);
+	       $data = <<<'PHP'
 <?php
 /**
  * This file is part of keenly from.
@@ -64,13 +62,32 @@ class keenly{
  * For the full copyright and license information, please view the LICENSE
  */
 // Autoload 自动载入
-require '../vendor/autoload.php';
+require __DIR__ . '/../vendor/autoload.php';
 // 路由配置
-require '../config/routes.php';
+require __DIR__ . '/../config/routes.php';
 index;
+PHP;
 
-       file_put_contents($web.'/index.php', $data);
-       
-   }
+	       self::writeFile($web.'/index.php', $data);
+
+	   }
+
+	   private static function createDirectory($path){
+	       if (!is_dir($path) && !mkdir($path, 0755, true) && !is_dir($path)) {
+	           throw new \RuntimeException('Unable to create directory: '.$path);
+	       }
+	   }
+
+	   private static function copyFile($source, $destination){
+	       if (!copy($source, $destination)) {
+	           throw new \RuntimeException('Unable to copy installer template: '.$source);
+	       }
+	   }
+
+	   private static function writeFile($path, $contents){
+	       if (file_put_contents($path, $contents) === false) {
+	           throw new \RuntimeException('Unable to write installer file: '.$path);
+	       }
+	   }
    
 }
