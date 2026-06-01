@@ -5,6 +5,7 @@
 | Version | Supported |
 | --- | --- |
 | `master` | Yes |
+| `1.6.x` | Yes |
 | `1.5.x` and older | Best effort |
 
 The generated application also depends on the security status of `keenlysoft/keenly`, `keenlysoft/database`, and your application dependencies.
