@@ -5,6 +5,7 @@
 | Version | Supported |
 | --- | --- |
 | `master` | Yes |
+| `1.7.x` | Yes |
 | `1.6.x` | Yes |
 | `1.5.x` and older | Best effort |
 

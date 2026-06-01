@@ -13,12 +13,12 @@
 
 ## Requirements
 
-- PHP 7.1 through PHP 7.4
+- PHP 7.4 or later, including PHP 8.x
 - Composer 2
 - A web server such as Nginx, Apache, or IIS
 - PHP extensions required by the enabled Keenly features
 
-PHP 7.4 is the recommended runtime for the current stable line. PHP 8.x support remains experimental until `keenlysoft/keenly` and `keenlysoft/database` complete a coordinated compatibility pass.
+PHP 7.4 remains supported for existing applications. New deployments should prefer a maintained PHP 8.x release.
 
 ## Installation
 
@@ -107,7 +107,7 @@ Configuration files are generated under `config/` during `composer create-projec
 
 ## Roadmap
 
-- Validate the application skeleton against the Keenly PHP 8.x compatibility work
+- Expand PHP 8.x integration coverage with disposable services
 - Add a full generated-project smoke test
 - Review environment-based configuration examples
 - Refresh the default landing page and server configuration examples
